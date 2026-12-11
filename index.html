@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дом у Регистана — бронирование номеров в Самарканде</title>
+<meta name="description" content="Бутик-отель в Самарканде. Выберите даты, подберите номер и забронируйте онлайн.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="#top">Дом у Регистана</a>
+  <nav><a href="#rooms">Номера</a><a href="#about">Об отеле</a><a href="#mine">Мои брони <span id="cnt" hidden>0</span></a></nav>
+</header>
+
+<section class="hero" id="top">
+  <div class="hero-text">
+    <h1>Тихий двор в двух шагах от Регистана</h1>
+    <p>Девять номеров, чай во дворе и завтрак из тандыра. Выберите даты — покажем, что свободно.</p>
+  </div>
+  <form class="search" id="search" aria-label="Поиск номеров">
+    <label>Заезд<input type="date" id="in" required></label>
+    <label>Выезд<input type="date" id="out" required></label>
+    <label>Гостей<select id="guests"></select></label>
+    <button type="submit">Показать номера</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+</section>
+
+<main>
+  <section id="rooms">
+    <div class="bar">
+      <h2>Номера</h2>
+      <div class="chips" id="chips" role="group" aria-label="Тип номера"></div>
+      <label class="sort">Сортировка
+        <select id="sort"><option value="p">Сначала дешевле</option><option value="d">Сначала дороже</option><option value="g">По вместимости</option></select>
+      </label>
+    </div>
+    <p id="summary" class="muted"></p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section id="about" class="about">
+    <h2>Что входит в стоимость</h2>
+    <ul>
+      <li>Wi-Fi и кондиционер в каждом номере</li>
+      <li>Чай и сладости во дворе весь день</li>
+      <li>Бесплатная отмена за 48 часов до заезда</li>
+      <li>Трансфер с вокзала — по запросу</li>
+    </ul>
+  </section>
+
+  <section id="mine">
+    <h2>Мои брони</h2>
+    <div id="list"></div>
+  </section>
+</main>
+
+<footer>Самарканд, ул. Регистан, 12 · +998 90 000 00 00 · info@registan-house.uz</footer>
+
+<dialog id="dlg">
+  <form method="dialog" id="bookForm">
+    <h3>Оформление брони</h3>
+    <p id="dsum" class="muted"></p>
+    <label>Имя и фамилия<input name="name" required minlength="3" autocomplete="name"></label>
+    <label>Телефон<input name="phone" type="tel" required pattern="[+0-9 ()\-]{9,}" placeholder="+998 90 123 45 67" autocomplete="tel"></label>
+    <label>Эл. почта<input name="email" type="email" required autocomplete="email"></label>
+    <label class="chk"><input type="checkbox" id="bf"> Завтрак (+80 000 сум за гостя в сутки)</label>
+    <label>Пожелания<textarea name="note" rows="2"></textarea></label>
+    <p class="total" id="dtotal"></p>
+    <div class="row"><button type="button" class="ghost" id="cancel">Отмена</button><button type="submit">Подтвердить бронь</button></div>
+  </form>
+</dialog>
+<div id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
